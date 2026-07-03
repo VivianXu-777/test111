@@ -1,0 +1,68 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: memoq_qa_tool
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -r requirements-build.txt
+          python -m pip install -e .
+
+      - name: Build Windows EXE
+        run: |
+          pyinstaller --noconfirm --clean --windowed --name memoq-qa-tool --paths src launch_gui.py
+
+      - name: Prepare distribution package
+        shell: pwsh
+        run: |
+          $distDir = "dist/memoq-qa-tool"
+          $packageDir = "dist/memoq-qa-tool-windows"
+          if (Test-Path $packageDir) { Remove-Item -Recurse -Force $packageDir }
+          New-Item -ItemType Directory -Force -Path $packageDir | Out-Null
+          Copy-Item -Recurse -Force $distDir "$packageDir/app"
+          Copy-Item README.md "$packageDir/README.md"
+          @"
+          Quick start:
+          1. Open the app folder.
+          2. Double-click memoq-qa-tool.exe.
+          3. Choose your Table RTF / TSV / CSV file and glossary.
+          4. Run Prepare, send prompts to your web LLM, save JSONL into llm_results.
+          5. Run Finalize to get issues.xlsx / summary.xlsx / segments.xlsx.
+          "@ | Set-Content -Path "$packageDir/START_HERE.txt"
+
+      - name: Create ZIP artifact
+        shell: pwsh
+        run: |
+          $zipPath = "dist/memoq-qa-tool-windows.zip"
+          if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
+          Compress-Archive -Path "dist/memoq-qa-tool-windows/*" -DestinationPath $zipPath
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: memoq-qa-tool-windows
+          path: memoq_qa_tool/dist/memoq-qa-tool-windows.zip
+          if-no-files-found: error
