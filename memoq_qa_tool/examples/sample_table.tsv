@@ -1,0 +1,9 @@
+ID	segment_uid	English	Arabic	Comment	Status
+1	77da4992-73f7-4549-b80d-63b92f8aad6b	Park the vehicle and start pairing	أوقف المركبة وابدأ الاقتران		Confirmed
+2	5329f3a1-eac3-493d-bca3-4772a59709fe	Phone Key Pairing	إقران مفتاح الهاتف		Confirmed
+3	10d65507-fe08-47b3-814d-b59c9fd71df1	Park the vehicle in an open area with no obstructions within 1.5 m on both sides and 3.5 m behind.\nClose the doors and lock the vehicle.	أوقف المركبة في منطقة مفتوحة مع عدم وجود عوائق ضمن مسافة 1.5 m من الجانبين و3.5 m من الخلف.\nأغلق الأبواب وأقفل المركبة.		Confirmed
+4	7becdfdf-d760-4846-b9ae-c300d4903b6d	Ensure the vehicle and phone have a stable network connection.	تأكد من أن المركبة والهاتف متصلان بشبكة اتصال مستقرة.		Confirmed
+5	8f9b6615-5aea-4a9d-9bda-43dc3bc711bf	Enable Bluetooth and location services.\nIf pairing still fails, contact customer service.	قم بتمكين البلوتوث وخدمات الموقع.\nاتصل بخدمة العملاء إذا تعذر الإقران.		Confirmed
+6	0a8d94b8d859-46bf-9637-6d1443c6e892	Ensure your own safety.	احرص على سلامتك'		Confirmed
+7	11111111-2222-3333-4444-555555555555	Li Auto updates every 10 min.	تقوم الشركة بالتحديث كل 10 دقيقة.		Confirmed
+8	66666666-7777-8888-9999-000000000000	Press <b>OK</b> to save {count} items.\nThen wait 3 s.	اضغط على <b>موافق</b> لحفظ العناصر.\nثم انتظر 3 ثانية.		Confirmed

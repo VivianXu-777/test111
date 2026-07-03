@@ -1,0 +1,2 @@
+{"segment_uid":"8f9b6615-5aea-4a9d-9bda-43dc3bc711bf","verdict":"fail","severity":"major","categories":["accuracy"],"evidence":"第二句因果关系弱化，未准确表达“如果配对仍失败”。","suggested_fix":"保留条件关系，表达为“如果配对仍失败，请联系客户服务”。"}
+{"segment_uid":"77da4992-73f7-4549-b80d-63b92f8aad6b","verdict":"pass","severity":"minor","categories":["accuracy"],"evidence":"","suggested_fix":""}
